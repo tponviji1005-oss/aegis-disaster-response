@@ -209,6 +209,16 @@ with no capable unit is reported as an unmet need rather than silently dropped.
 - Frame striding in the detector cuts inference compute ~10× on redundant video.
 - Frames are streamed, never buffered as a list — required on an embedded board.
 
+| Stage | Before | After |
+|---|---|---|
+| Telemetry lookup per detection | O(D x T) linear scan | O(D log T) binary search |
+| Per-sector summary | 9 passes over each sector's detections | 1 pass |
+| Sector filter on selection change | haversine per detection per render | Map lookup, index built once |
+| Timestamp formatting | Date.parse per exported row | parsed once per export |
+| Map bounds | 4 passes + spread (argument-count limited) | 1 pass, no spread |
+
+Runtime dependencies are strictly `next`, `react`, `react-dom`, and `zod`; the map is hand-written SVG, so no mapping library, charting library, or UI kit is shipped.
+
 ### Accessibility (WCAG 2.1 AA)
 
 - **Semantic HTML throughout**: `header`/`main`/`footer`, `section` with

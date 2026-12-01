@@ -138,6 +138,15 @@ describe('nearestTelemetry', () => {
   it('returns null when there is no telemetry at all', () => {
     expect(nearestTelemetry([], 3)).toBeNull();
   });
+
+  it('returns the exact sample when the timestamp matches', () => {
+    expect(nearestTelemetry(samples, 5)?.timestampSec).toBe(5);
+  });
+
+  it('resolves the midpoint between two samples deterministically', () => {
+    expect(nearestTelemetry(samples, 2.5)?.timestampSec).toBe(0);
+    expect(nearestTelemetry(samples, 7.5)?.timestampSec).toBe(5);
+  });
 });
 
 describe('estimateUncertainty', () => {

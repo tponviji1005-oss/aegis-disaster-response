@@ -14,7 +14,7 @@ import { toBriefing, toCsv, toGeoJson } from '@/lib/export';
 import { SectorMap } from './SectorMap';
 import { PriorityQueue } from './PriorityQueue';
 import { DetectionTable } from './DetectionTable';
-import { assignSector } from '@/lib/agents/vision';
+import { indexDetectionsBySector } from '@/lib/agents/vision';
 
 export interface MissionDashboardProps {
   result: AssessmentResult;
@@ -47,12 +47,15 @@ export function MissionDashboard({ result, context, capturedAt }: MissionDashboa
     [context.sectors, selectedSectorId],
   );
 
-  const visibleDetections = useMemo(() => {
-    if (!selectedSector) return result.detections;
-    return result.detections.filter(
-      (detection) => assignSector(detection, [selectedSector])?.id === selectedSector.id,
-    );
-  }, [result.detections, selectedSector]);
+  const detectionsBySector = useMemo(
+    () => indexDetectionsBySector(result.detections, context.sectors),
+    [result.detections, context.sectors],
+  );
+
+  const visibleDetections = useMemo(
+    () => (selectedSector ? detectionsBySector.get(selectedSector.id) ?? [] : result.detections),
+    [detectionsBySector, result.detections, selectedSector],
+  );
 
   const exportGeoJson = useCallback(() => {
     download(

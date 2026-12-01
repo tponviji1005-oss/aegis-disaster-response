@@ -47,21 +47,25 @@ export interface DetectionFeatureCollection {
   features: DetectionFeature[];
 }
 
+function parseCapturedAtMs(capturedAt: string): number {
+  const base = Date.parse(capturedAt);
+  if (Number.isNaN(base)) {
+    throw new RangeError(`Mission capture time is not a valid ISO 8601 date: "${capturedAt}".`);
+  }
+  return base;
+}
+
 /** Absolute capture time of a detection, given the mission start time. */
 export function detectionTimestampIso(
   capturedAt: string,
   timestampSec: number,
 ): string {
-  const base = Date.parse(capturedAt);
-  if (Number.isNaN(base)) {
-    throw new RangeError(`Mission capture time is not a valid ISO 8601 date: "${capturedAt}".`);
-  }
-  return new Date(base + timestampSec * 1000).toISOString();
+  return new Date(parseCapturedAtMs(capturedAt) + timestampSec * 1000).toISOString();
 }
 
 function toProperties(
   detection: GeoreferencedDetection,
-  capturedAt: string,
+  baseMs: number,
 ): DetectionFeatureProperties {
   return {
     id: detection.id,
@@ -70,7 +74,7 @@ function toProperties(
     damageGrade: detection.damageGrade ?? 'not_applicable',
     frameIndex: detection.frameIndex,
     timestampSec: detection.timestampSec,
-    timestampIso: detectionTimestampIso(capturedAt, detection.timestampSec),
+    timestampIso: new Date(baseMs + detection.timestampSec * 1000).toISOString(),
     bboxX: detection.bbox.x,
     bboxY: detection.bbox.y,
     bboxWidth: detection.bbox.width,
@@ -91,6 +95,7 @@ export function toGeoJson(
   result: AssessmentResult,
   capturedAt: string,
 ): DetectionFeatureCollection {
+  const baseMs = parseCapturedAtMs(capturedAt);
   return {
     type: 'FeatureCollection',
     metadata: {
@@ -105,7 +110,7 @@ export function toGeoJson(
         type: 'Point',
         coordinates: [detection.ground.longitude, detection.ground.latitude],
       },
-      properties: toProperties(detection, capturedAt),
+      properties: toProperties(detection, baseMs),
     })),
   };
 }
@@ -146,10 +151,11 @@ export function escapeCsvField(value: string | number): string {
 
 /** Serialise located detections as an RFC 4180 CSV document. */
 export function toCsv(result: AssessmentResult, capturedAt: string): string {
+  const baseMs = parseCapturedAtMs(capturedAt);
   const rows: string[] = [CSV_COLUMNS.join(',')];
 
   for (const detection of result.detections) {
-    const properties = toProperties(detection, capturedAt);
+    const properties = toProperties(detection, baseMs);
     rows.push(
       [
         properties.id,
