@@ -16,7 +16,7 @@ import type {
   Sector,
   SectorAssessment,
 } from '../types';
-import { clamp, haversineMetres, round } from '../geo';
+import { clamp, haversineKm, haversineMetres, round } from '../geo';
 
 /** How usable each road status makes a route, in [0, 1]. */
 export const ROAD_STATUS_WEIGHT: Record<RoadSegment['status'], number> = {
@@ -56,12 +56,10 @@ export function nearestFacility(
   }
 
   if (!best) return null;
-  // Reuse the winner's distance rather than recomputing it; this matches
-  // haversineKm, which rounds the same metre value to three decimals.
   return {
     facilityId: best.id,
     name: best.name,
-    distanceKm: round(bestDistance / 1000, 3),
+    distanceKm: haversineKm(sector.latitude, sector.longitude, best.latitude, best.longitude),
   };
 }
 

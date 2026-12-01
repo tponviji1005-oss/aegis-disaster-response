@@ -217,42 +217,25 @@ export function groundContactPixel(bbox: RawDetection['bbox']): { u: number; v: 
 }
 
 /**
- * Pick the telemetry sample closest in time to a detection using binary search.
+ * Pick the telemetry sample closest in time to a detection.
  *
  * Telemetry is logged at a lower rate than video, so detections are matched to
  * the nearest fix rather than assuming a one-to-one frame mapping.
- *
- * The input array must be sorted by `timestampSec` ascending. Without binary
- * search, matching D detections against T telemetry samples is an O(D x T)
- * linear scan — the pipeline's only super-linear step at scale.
  */
 export function nearestTelemetry(
   telemetry: readonly UavTelemetry[],
   timestampSec: number,
 ): UavTelemetry | null {
-  if (telemetry.length === 0) return null;
-
-  let lo = 0;
-  let hi = telemetry.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >>> 1;
-    const sample = telemetry[mid];
-    if (sample && sample.timestampSec < timestampSec) {
-      lo = mid + 1;
-    } else {
-      hi = mid;
+  let best: UavTelemetry | null = null;
+  let bestDelta = Number.POSITIVE_INFINITY;
+  for (const sample of telemetry) {
+    const delta = Math.abs(sample.timestampSec - timestampSec);
+    if (delta < bestDelta) {
+      bestDelta = delta;
+      best = sample;
     }
   }
-
-  const before = telemetry[lo - 1];
-  const after = telemetry[lo];
-  if (!before) return after ?? null;
-  if (!after) return before;
-
-  return Math.abs(after.timestampSec - timestampSec) <
-    Math.abs(timestampSec - before.timestampSec)
-    ? after
-    : before;
+  return best;
 }
 
 /**
@@ -266,14 +249,11 @@ export function georeferenceDetections(
   detections: readonly RawDetection[],
   mission: MissionMetadata,
 ): { located: GeoreferencedDetection[]; skipped: Array<{ id: string; reason: string }> } {
-  const sortedTelemetry = [...mission.telemetry].sort(
-    (a, b) => a.timestampSec - b.timestampSec,
-  );
   const located: GeoreferencedDetection[] = [];
   const skipped: Array<{ id: string; reason: string }> = [];
 
   for (const detection of detections) {
-    const telemetry = nearestTelemetry(sortedTelemetry, detection.timestampSec);
+    const telemetry = nearestTelemetry(mission.telemetry, detection.timestampSec);
     if (!telemetry) {
       skipped.push({ id: detection.id, reason: 'No telemetry available for this mission.' });
       continue;
