@@ -1,0 +1,6 @@
+# Inference-side dependencies. These are NOT needed to run or deploy the web
+# application: the detector runs on the edge device and hands over a JSON file.
+ultralytics==8.3.27
+opencv-python-headless==4.10.0.84
+# Only needed when running the exported model on an embedded target.
+onnxruntime==1.19.2

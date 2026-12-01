@@ -1,0 +1,1131 @@
+{
+  "mission": {
+    "missionId": "AEGIS-CHN-2026-114",
+    "capturedAt": "2026-12-01T05:40:00.000Z",
+    "area": "South Chennai flood basin",
+    "disasterType": "flood",
+    "intrinsics": {
+      "fx": 1480,
+      "fy": 1480,
+      "cx": 960,
+      "cy": 540,
+      "imageWidth": 1920,
+      "imageHeight": 1080
+    },
+    "telemetry": [
+      {
+        "frameIndex": 0,
+        "timestampSec": 0,
+        "latitude": 12.978395089598516,
+        "longitude": 80.2193822627022,
+        "altitudeAglM": 219.79593080406906,
+        "orientation": {
+          "yawDeg": 14.91261107251798,
+          "pitchDeg": -81.72780329374203,
+          "rollDeg": 0.6193930653374172
+        }
+      },
+      {
+        "frameIndex": 150,
+        "timestampSec": 5,
+        "latitude": 12.96607692914773,
+        "longitude": 80.24360545111634,
+        "altitudeAglM": 219.99202527044235,
+        "orientation": {
+          "yawDeg": 49.834599282944886,
+          "pitchDeg": -82.50771265553384,
+          "rollDeg": -1.2476116303886173
+        }
+      },
+      {
+        "frameIndex": 300,
+        "timestampSec": 10,
+        "latitude": 12.951219281671813,
+        "longitude": 80.21867959169178,
+        "altitudeAglM": 220.43523445804377,
+        "orientation": {
+          "yawDeg": 85.41786705944465,
+          "pitchDeg": -83.81301305096966,
+          "rollDeg": 0.8653945675520709
+        }
+      },
+      {
+        "frameIndex": 450,
+        "timestampSec": 15,
+        "latitude": 12.986903635341124,
+        "longitude": 80.24351513398014,
+        "altitudeAglM": 220.38037081400833,
+        "orientation": {
+          "yawDeg": 120.22364482372744,
+          "pitchDeg": -81.37176807472586,
+          "rollDeg": -0.37984104106448835
+        }
+      },
+      {
+        "frameIndex": 600,
+        "timestampSec": 20,
+        "latitude": 12.960324593067604,
+        "longitude": 80.19811457877087,
+        "altitudeAglM": 220.5254552775744,
+        "orientation": {
+          "yawDeg": 155.2257986632601,
+          "pitchDeg": -82.75347304478092,
+          "rollDeg": 0.9884216067148357
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "id": "S1P-02",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "person",
+      "confidence": 0.882,
+      "bbox": {
+        "x": 420,
+        "y": 566.5,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S1P-04",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "person",
+      "confidence": 0.645,
+      "bbox": {
+        "x": 1408.6,
+        "y": 392.5,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S1P-06",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "person",
+      "confidence": 0.725,
+      "bbox": {
+        "x": 1404,
+        "y": 422.3,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S1B-01",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "building",
+      "confidence": 0.966,
+      "bbox": {
+        "x": 1251.9,
+        "y": 562.2,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "moderate"
+    },
+    {
+      "id": "S1B-04",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "building",
+      "confidence": 0.664,
+      "bbox": {
+        "x": 1293,
+        "y": 404.5,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "minor"
+    },
+    {
+      "id": "S1B-05",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "building",
+      "confidence": 0.894,
+      "bbox": {
+        "x": 886.1,
+        "y": 353.5,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "severe"
+    },
+    {
+      "id": "S1V-03",
+      "frameIndex": 0,
+      "timestampSec": 0,
+      "objectClass": "vehicle",
+      "confidence": 0.917,
+      "bbox": {
+        "x": 646.7,
+        "y": 882.4,
+        "width": 12.1,
+        "height": 13.5
+      }
+    },
+    {
+      "id": "S2P-01",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.955,
+      "bbox": {
+        "x": 604.2,
+        "y": 671.2,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-02",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.947,
+      "bbox": {
+        "x": 1174.1,
+        "y": 863.8,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-03",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.914,
+      "bbox": {
+        "x": 1242.9,
+        "y": 827.2,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-04",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.657,
+      "bbox": {
+        "x": 1203.8,
+        "y": 768.7,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-05",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.787,
+      "bbox": {
+        "x": 1669.4,
+        "y": 693,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-06",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.656,
+      "bbox": {
+        "x": 351.4,
+        "y": 677.2,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-07",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.812,
+      "bbox": {
+        "x": 858.5,
+        "y": 975.6,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-08",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.631,
+      "bbox": {
+        "x": 522.4,
+        "y": 479,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2P-09",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "person",
+      "confidence": 0.741,
+      "bbox": {
+        "x": 1269.9,
+        "y": 437.5,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S2B-01",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.814,
+      "bbox": {
+        "x": 1375.8,
+        "y": 824.5,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "severe"
+    },
+    {
+      "id": "S2B-02",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.674,
+      "bbox": {
+        "x": 497.6,
+        "y": 658.1,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "destroyed"
+    },
+    {
+      "id": "S2B-03",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.741,
+      "bbox": {
+        "x": 1142.6,
+        "y": 1019.3,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "severe"
+    },
+    {
+      "id": "S2B-04",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.699,
+      "bbox": {
+        "x": 1055.5,
+        "y": 1034.6,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "destroyed"
+    },
+    {
+      "id": "S2B-05",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.64,
+      "bbox": {
+        "x": 487.5,
+        "y": 1008.9,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "moderate"
+    },
+    {
+      "id": "S2B-06",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "building",
+      "confidence": 0.923,
+      "bbox": {
+        "x": 1380.6,
+        "y": 1030.5,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "severe"
+    },
+    {
+      "id": "S2K-01",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "road_blockage",
+      "confidence": 0.694,
+      "bbox": {
+        "x": 673.3,
+        "y": 310.9,
+        "width": 18.2,
+        "height": 20.2
+      },
+      "damageGrade": "severe"
+    },
+    {
+      "id": "S2K-02",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "road_blockage",
+      "confidence": 0.891,
+      "bbox": {
+        "x": 1486.3,
+        "y": 934.2,
+        "width": 18.2,
+        "height": 20.2
+      },
+      "damageGrade": "moderate"
+    },
+    {
+      "id": "S2O-01",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "boat",
+      "confidence": 0.672,
+      "bbox": {
+        "x": 517.9,
+        "y": 871.8,
+        "width": 15.1,
+        "height": 16.8
+      }
+    },
+    {
+      "id": "S2O-02",
+      "frameIndex": 150,
+      "timestampSec": 5,
+      "objectClass": "boat",
+      "confidence": 0.652,
+      "bbox": {
+        "x": 698.2,
+        "y": 222,
+        "width": 15.1,
+        "height": 16.8
+      }
+    },
+    {
+      "id": "S3P-01",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "person",
+      "confidence": 0.663,
+      "bbox": {
+        "x": 1138.7,
+        "y": 220.4,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S3P-02",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "person",
+      "confidence": 0.736,
+      "bbox": {
+        "x": 1427.8,
+        "y": 265.1,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S3P-03",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "person",
+      "confidence": 0.819,
+      "bbox": {
+        "x": 556.7,
+        "y": 678.2,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S3B-01",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "building",
+      "confidence": 0.8,
+      "bbox": {
+        "x": 639.8,
+        "y": 159.2,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "minor"
+    },
+    {
+      "id": "S3B-04",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "building",
+      "confidence": 0.896,
+      "bbox": {
+        "x": 482.5,
+        "y": 326.6,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "none"
+    },
+    {
+      "id": "S3B-05",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "building",
+      "confidence": 0.781,
+      "bbox": {
+        "x": 1078.2,
+        "y": 237.9,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "minor"
+    },
+    {
+      "id": "S3B-06",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "building",
+      "confidence": 0.733,
+      "bbox": {
+        "x": 1163.3,
+        "y": 165.5,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "moderate"
+    },
+    {
+      "id": "S3B-07",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "building",
+      "confidence": 0.914,
+      "bbox": {
+        "x": 843.6,
+        "y": 585.3,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "minor"
+    },
+    {
+      "id": "S3V-01",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "vehicle",
+      "confidence": 0.699,
+      "bbox": {
+        "x": 940,
+        "y": 357,
+        "width": 12.1,
+        "height": 13.5
+      }
+    },
+    {
+      "id": "S3V-04",
+      "frameIndex": 300,
+      "timestampSec": 10,
+      "objectClass": "vehicle",
+      "confidence": 0.927,
+      "bbox": {
+        "x": 1170.8,
+        "y": 134.9,
+        "width": 12.1,
+        "height": 13.5
+      }
+    },
+    {
+      "id": "S4P-01",
+      "frameIndex": 450,
+      "timestampSec": 15,
+      "objectClass": "person",
+      "confidence": 0.718,
+      "bbox": {
+        "x": 570.4,
+        "y": 1063.6,
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "id": "S4B-03",
+      "frameIndex": 450,
+      "timestampSec": 15,
+      "objectClass": "building",
+      "confidence": 0.719,
+      "bbox": {
+        "x": 1274,
+        "y": 209,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "none"
+    },
+    {
+      "id": "S5B-02",
+      "frameIndex": 600,
+      "timestampSec": 20,
+      "objectClass": "building",
+      "confidence": 0.886,
+      "bbox": {
+        "x": 1532.9,
+        "y": 743.8,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "none"
+    },
+    {
+      "id": "S5B-03",
+      "frameIndex": 600,
+      "timestampSec": 20,
+      "objectClass": "building",
+      "confidence": 0.727,
+      "bbox": {
+        "x": 743.8,
+        "y": 322.9,
+        "width": 36.3,
+        "height": 40.4
+      },
+      "damageGrade": "minor"
+    },
+    {
+      "id": "S5V-01",
+      "frameIndex": 600,
+      "timestampSec": 20,
+      "objectClass": "vehicle",
+      "confidence": 0.841,
+      "bbox": {
+        "x": 366.7,
+        "y": 626.4,
+        "width": 12.1,
+        "height": 13.5
+      }
+    },
+    {
+      "id": "S5V-02",
+      "frameIndex": 600,
+      "timestampSec": 20,
+      "objectClass": "vehicle",
+      "confidence": 0.937,
+      "bbox": {
+        "x": 586.3,
+        "y": 780.5,
+        "width": 12.1,
+        "height": 13.5
+      }
+    }
+  ],
+  "context": {
+    "sectors": [
+      {
+        "id": "S1",
+        "name": "Velachery Lake Edge",
+        "latitude": 12.9784,
+        "longitude": 80.2194,
+        "population": 4200,
+        "radiusM": 400
+      },
+      {
+        "id": "S2",
+        "name": "Perungudi Marsh Colony",
+        "latitude": 12.9661,
+        "longitude": 80.2436,
+        "population": 3100,
+        "radiusM": 400
+      },
+      {
+        "id": "S3",
+        "name": "Pallikaranai North",
+        "latitude": 12.9512,
+        "longitude": 80.2187,
+        "population": 5600,
+        "radiusM": 450
+      },
+      {
+        "id": "S4",
+        "name": "Taramani Link Quarter",
+        "latitude": 12.9869,
+        "longitude": 80.2435,
+        "population": 1800,
+        "radiusM": 350
+      },
+      {
+        "id": "S5",
+        "name": "Madipakkam Ridge",
+        "latitude": 12.9603,
+        "longitude": 80.1981,
+        "population": 2400,
+        "radiusM": 400
+      }
+    ],
+    "facilities": [
+      {
+        "id": "H1",
+        "name": "Velachery Government Hospital",
+        "kind": "hospital",
+        "latitude": 12.9818,
+        "longitude": 80.2157,
+        "capacity": 220
+      },
+      {
+        "id": "H2",
+        "name": "Pallikaranai Health Centre",
+        "kind": "hospital",
+        "latitude": 12.9449,
+        "longitude": 80.2096,
+        "capacity": 90
+      },
+      {
+        "id": "SH1",
+        "name": "Taramani Community Shelter",
+        "kind": "shelter",
+        "latitude": 12.9881,
+        "longitude": 80.2401,
+        "capacity": 600
+      },
+      {
+        "id": "SH2",
+        "name": "Madipakkam School Shelter",
+        "kind": "shelter",
+        "latitude": 12.9627,
+        "longitude": 80.1958,
+        "capacity": 450
+      },
+      {
+        "id": "F1",
+        "name": "Perungudi Fire Station",
+        "kind": "fire_station",
+        "latitude": 12.9702,
+        "longitude": 80.2461
+      },
+      {
+        "id": "D1",
+        "name": "Velachery Relief Depot",
+        "kind": "depot",
+        "latitude": 12.9801,
+        "longitude": 80.2242
+      }
+    ],
+    "roads": [
+      {
+        "id": "R1",
+        "name": "100 Feet Bypass Road",
+        "status": "partially_flooded",
+        "path": [
+          [
+            80.2168,
+            12.9821
+          ],
+          [
+            80.2191,
+            12.9786
+          ],
+          [
+            80.2213,
+            12.9742
+          ]
+        ]
+      },
+      {
+        "id": "R2",
+        "name": "Velachery Tambaram Main Road",
+        "status": "open",
+        "path": [
+          [
+            80.2144,
+            12.9798
+          ],
+          [
+            80.2176,
+            12.9769
+          ],
+          [
+            80.2202,
+            12.9738
+          ]
+        ]
+      },
+      {
+        "id": "R3",
+        "name": "Perungudi Marsh Approach",
+        "status": "impassable",
+        "path": [
+          [
+            80.2418,
+            12.9678
+          ],
+          [
+            80.2441,
+            12.9659
+          ],
+          [
+            80.2462,
+            12.9641
+          ]
+        ]
+      },
+      {
+        "id": "R4",
+        "name": "Pallikaranai Radial Road",
+        "status": "partially_flooded",
+        "path": [
+          [
+            80.2159,
+            12.9534
+          ],
+          [
+            80.2184,
+            12.9509
+          ],
+          [
+            80.2211,
+            12.9487
+          ]
+        ]
+      },
+      {
+        "id": "R5",
+        "name": "Taramani Link Road",
+        "status": "open",
+        "path": [
+          [
+            80.2411,
+            12.9884
+          ],
+          [
+            80.2437,
+            12.9866
+          ],
+          [
+            80.2459,
+            12.9848
+          ]
+        ]
+      },
+      {
+        "id": "R6",
+        "name": "Madipakkam Ridge Road",
+        "status": "open",
+        "path": [
+          [
+            80.1962,
+            12.9621
+          ],
+          [
+            80.1983,
+            12.9601
+          ],
+          [
+            80.2005,
+            12.9582
+          ]
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "id": "BOAT-01",
+        "kind": "rescue_boat",
+        "capacity": 8,
+        "latitude": 12.9702,
+        "longitude": 80.2461,
+        "available": true
+      },
+      {
+        "id": "BOAT-02",
+        "kind": "rescue_boat",
+        "capacity": 8,
+        "latitude": 12.9801,
+        "longitude": 80.2242,
+        "available": true
+      },
+      {
+        "id": "MED-01",
+        "kind": "medical_team",
+        "capacity": 25,
+        "latitude": 12.9818,
+        "longitude": 80.2157,
+        "available": true
+      },
+      {
+        "id": "MED-02",
+        "kind": "medical_team",
+        "capacity": 25,
+        "latitude": 12.9449,
+        "longitude": 80.2096,
+        "available": true
+      },
+      {
+        "id": "HVY-01",
+        "kind": "heavy_rescue",
+        "capacity": 12,
+        "latitude": 12.9702,
+        "longitude": 80.2461,
+        "available": true
+      },
+      {
+        "id": "SUP-01",
+        "kind": "supply_truck",
+        "capacity": 200,
+        "latitude": 12.9801,
+        "longitude": 80.2242,
+        "available": true
+      },
+      {
+        "id": "SUP-02",
+        "kind": "supply_truck",
+        "capacity": 200,
+        "latitude": 12.9627,
+        "longitude": 80.1958,
+        "available": false
+      },
+      {
+        "id": "UAV-02",
+        "kind": "drone",
+        "capacity": 0,
+        "latitude": 12.9801,
+        "longitude": 80.2242,
+        "available": true
+      }
+    ]
+  },
+  "groundTruth": [
+    {
+      "detectionId": "S1P-02",
+      "latitude": 12.978811371849217,
+      "longitude": 80.21874852198493
+    },
+    {
+      "detectionId": "S1P-04",
+      "latitude": 12.978681675800589,
+      "longitude": 80.22013743165137
+    },
+    {
+      "detectionId": "S1P-06",
+      "latitude": 12.978643797709845,
+      "longitude": 80.22011806835336
+    },
+    {
+      "detectionId": "S1B-01",
+      "latitude": 12.978474899683428,
+      "longitude": 80.21986107679973
+    },
+    {
+      "detectionId": "S1B-04",
+      "latitude": 12.978665638796057,
+      "longitude": 80.21998187819293
+    },
+    {
+      "detectionId": "S1B-05",
+      "latitude": 12.978883214407018,
+      "longitude": 80.21945410564122
+    },
+    {
+      "detectionId": "S1V-03",
+      "latitude": 12.978324564434969,
+      "longitude": 80.21894821542831
+    },
+    {
+      "detectionId": "S2P-01",
+      "latitude": 12.966482813049362,
+      "longitude": 80.24332874017712
+    },
+    {
+      "detectionId": "S2P-02",
+      "latitude": 12.965749229347233,
+      "longitude": 80.24363990481586
+    },
+    {
+      "detectionId": "S2P-03",
+      "latitude": 12.965711078445194,
+      "longitude": 80.24373764603055
+    },
+    {
+      "detectionId": "S2P-04",
+      "latitude": 12.965798400600049,
+      "longitude": 80.24376320708227
+    },
+    {
+      "detectionId": "S2P-05",
+      "latitude": 12.965394167359575,
+      "longitude": 80.24425706064739
+    },
+    {
+      "detectionId": "S2P-06",
+      "latitude": 12.966731036434952,
+      "longitude": 80.24309729665927
+    },
+    {
+      "detectionId": "S2P-07",
+      "latitude": 12.965967675266592,
+      "longitude": 80.24325290026145
+    },
+    {
+      "detectionId": "S2P-08",
+      "latitude": 12.966740983163096,
+      "longitude": 80.24344994048231
+    },
+    {
+      "detectionId": "S2P-09",
+      "latitude": 12.966014239311937,
+      "longitude": 80.24417365023092
+    },
+    {
+      "detectionId": "S2B-01",
+      "latitude": 12.965545166815883,
+      "longitude": 80.24384021363339
+    },
+    {
+      "detectionId": "S2B-02",
+      "latitude": 12.966562859562426,
+      "longitude": 80.24323014638428
+    },
+    {
+      "detectionId": "S2B-03",
+      "latitude": 12.965618017175938,
+      "longitude": 80.2434408077971
+    },
+    {
+      "detectionId": "S2B-04",
+      "latitude": 12.965690725647134,
+      "longitude": 80.24335043685517
+    },
+    {
+      "detectionId": "S2B-05",
+      "latitude": 12.966265594233626,
+      "longitude": 80.24288344233646
+    },
+    {
+      "detectionId": "S2B-06",
+      "latitude": 12.965377003609126,
+      "longitude": 80.24363602102149
+    },
+    {
+      "detectionId": "S2K-01",
+      "latitude": 12.966731734792354,
+      "longitude": 80.24375895464551
+    },
+    {
+      "detectionId": "S2K-02",
+      "latitude": 12.965373644370931,
+      "longitude": 80.24383744074625
+    },
+    {
+      "detectionId": "S2O-01",
+      "latitude": 12.966384706151109,
+      "longitude": 80.2430531493712
+    },
+    {
+      "detectionId": "S2O-02",
+      "latitude": 12.966794991348923,
+      "longitude": 80.24387980641015
+    },
+    {
+      "detectionId": "S3P-01",
+      "latitude": 12.95099924740895,
+      "longitude": 80.21936643907448
+    },
+    {
+      "detectionId": "S3P-02",
+      "latitude": 12.950601097854618,
+      "longitude": 80.21933313188575
+    },
+    {
+      "detectionId": "S3P-03",
+      "latitude": 12.951730381600395,
+      "longitude": 80.21866529659583
+    },
+    {
+      "detectionId": "S3B-01",
+      "latitude": 12.95166877391786,
+      "longitude": 80.21936163460822
+    },
+    {
+      "detectionId": "S3B-04",
+      "latitude": 12.951859101914401,
+      "longitude": 80.2191052615824
+    },
+    {
+      "detectionId": "S3B-05",
+      "latitude": 12.951059747405136,
+      "longitude": 80.21929526097911
+    },
+    {
+      "detectionId": "S3B-06",
+      "latitude": 12.950949946466286,
+      "longitude": 80.21940890802725
+    },
+    {
+      "detectionId": "S3B-07",
+      "latitude": 12.951340051518036,
+      "longitude": 80.21878437304117
+    },
+    {
+      "detectionId": "S3V-01",
+      "latitude": 12.951254851764295,
+      "longitude": 80.21914786477073
+    },
+    {
+      "detectionId": "S3V-04",
+      "latitude": 12.950961340632475,
+      "longitude": 80.21949225094995
+    },
+    {
+      "detectionId": "S4P-01",
+      "latitude": 12.987529529917365,
+      "longitude": 80.24337102804759
+    },
+    {
+      "detectionId": "S4B-03",
+      "latitude": 12.986160316188634,
+      "longitude": 80.24388197821929
+    },
+    {
+      "detectionId": "S5B-02",
+      "latitude": 12.960053560317213,
+      "longitude": 80.19733982811151
+    },
+    {
+      "detectionId": "S5B-03",
+      "latitude": 12.959970318684327,
+      "longitude": 80.19856113460617
+    },
+    {
+      "detectionId": "S5V-01",
+      "latitude": 12.960526161894931,
+      "longitude": 80.19888096003149
+    },
+    {
+      "detectionId": "S5V-02",
+      "latitude": 12.960587341585383,
+      "longitude": 80.19851513793255
+    }
+  ]
+}
