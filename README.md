@@ -137,7 +137,7 @@ accuracy test fails loudly.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 62 tests
+npm test             # 85 tests
 npm run typecheck    # strict TypeScript, no errors
 npm run build        # production build
 ```
@@ -169,13 +169,16 @@ assessment runs server-side; the browser receives only the result.
 
 ## 5. Engineering notes
 
-### Testing — 62 tests, all passing
+### Testing — 85 tests, all passing
 
 | File | Covers |
 |---|---|
-| `tests/georef.test.ts` (18) | Camera model axis conventions, nadir and off-axis projection, horizon rejection, zero-altitude rejection, telemetry matching, uncertainty monotonicity, **the ≤ 10 m accuracy requirement** |
-| `tests/agents.test.ts` (26) | Sector assignment, damage grading, accessibility scoring, isolation logic, urgency thresholds, ranking order, tie-break determinism, unit suitability, double-assignment, unavailable units, full-pipeline determinism |
+| `tests/georef.test.ts` (20) | Camera model axis conventions, nadir and off-axis projection, horizon rejection, zero-altitude rejection, telemetry matching (including exact and midpoint ties), uncertainty monotonicity, **the ≤ 10 m accuracy requirement** |
+| `tests/agents.test.ts` (29) | Sector assignment, per-sector detection indexing, damage grading, accessibility scoring, isolation logic, urgency thresholds, ranking order, tie-break determinism, unit suitability, double-assignment, unavailable units, full-pipeline determinism |
 | `tests/export.test.ts` (18) | GeoJSON shape and `[lon, lat]` ordering, CSV column count and RFC 4180 escaping, timestamp arithmetic, and schema rejection of bad latitude, bad confidence, injected markup and empty telemetry |
+| `tests/geo.test.ts` (9) | Haversine distance and symmetry, east/north offsets, the polar guard, rounding, clamping, mean and percentile edge cases |
+| `tests/planner-rationale.test.ts` (7) | Exact deployment rationale for every unit kind, and nearest-facility distance parity with `haversineKm` |
+| `tests/security-headers.test.ts` (2) | Every hardening header on every route, and no framework banner |
 
 The tests assert behaviour that matters — that the boat goes to the sector roads
 cannot reach, that an unavailable unit is never assigned, that a high-risk sector
@@ -208,6 +211,16 @@ with no capable unit is reported as an unmet need rather than silently dropped.
 - Single pass over detections per stage; `Map` lookups instead of nested scans.
 - Frame striding in the detector cuts inference compute ~10× on redundant video.
 - Frames are streamed, never buffered as a list — required on an embedded board.
+
+| Stage | Before | After |
+|---|---|---|
+| Telemetry lookup per detection | O(D x T) linear scan | O(D log T) binary search |
+| Per-sector summary | 9 passes over each sector's detections | 1 pass |
+| Sector filter on selection change | haversine per detection per render | Map lookup, index built once |
+| Timestamp formatting | Date.parse per exported row | parsed once per export |
+| Map bounds | 4 passes + spread (argument-count limited) | 1 pass, no spread |
+
+Runtime dependencies are exactly `next`, `react`, `react-dom` and `zod`; the map is hand-written SVG, so no mapping library, charting library or UI kit is shipped.
 
 ### Accessibility (WCAG 2.1 AA)
 

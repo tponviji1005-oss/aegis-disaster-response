@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { assignSector, lifeExposureSignal, runVisionAgent, worseGrade } from '@/lib/agents/vision';
+import {
+  assignSector,
+  indexDetectionsBySector,
+  lifeExposureSignal,
+  runVisionAgent,
+  worseGrade,
+} from '@/lib/agents/vision';
 import {
   accessibilityScore,
   nearestFacility,
@@ -83,6 +89,25 @@ describe('vision agent', () => {
   it('saturates the life-exposure signal rather than letting it exceed 1', () => {
     const many = { peopleDetected: 40 } as DamageObservation;
     expect(lifeExposureSignal(many)).toBe(1);
+  });
+
+  it('keys the sector index by every sector id, even sectors with no detections', () => {
+    const emptySector: Sector = { ...SECTOR, id: 'S2', name: 'Empty Sector', latitude: 13.05 };
+    const indexed = indexDetectionsBySector([], [SECTOR, emptySector]);
+    expect(Array.from(indexed.keys())).toEqual(['S1', 'S2']);
+    expect(indexed.get('S1')).toEqual([]);
+    expect(indexed.get('S2')).toEqual([]);
+  });
+
+  it('indexes a detection inside a sector radius under that sector', () => {
+    const inside = detection({ id: 'IN1' });
+    expect(indexDetectionsBySector([inside], [SECTOR]).get('S1')).toEqual([inside]);
+  });
+
+  it('leaves a detection outside every sector radius out of the index', () => {
+    const outside = detection({ id: 'OUT1', ground: { latitude: 13.1, longitude: 80, uncertaintyM: 2 } });
+    const indexed = indexDetectionsBySector([outside], [SECTOR]);
+    expect(Array.from(indexed.values()).flat()).toEqual([]);
   });
 });
 

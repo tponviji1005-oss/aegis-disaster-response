@@ -203,6 +203,15 @@ const KIND_LABELS: Record<ResponseResource['kind'], string> = {
   drone: 'Reconnaissance drone',
 };
 
+/** Why each kind of unit was sent, as quoted in its assignment rationale. */
+const ASSIGNMENT_REASONS: Record<ResponseResource['kind'], string> = {
+  rescue_boat: 'the sector is cut off by road and can only be reached by water',
+  medical_team: 'casualties are likely given the people detected there',
+  heavy_rescue: 'structural damage and debris need clearing before other units can work',
+  supply_truck: 'the sector is reachable by road and needs supplies',
+  drone: 'coverage of the sector is thin and more imagery is needed before committing crews',
+};
+
 function buildAssignmentRationale(
   resource: ResponseResource,
   item: PriorityItem,
@@ -210,16 +219,12 @@ function buildAssignmentRationale(
   eta: number,
   assessment: SectorAssessment | undefined,
 ): string {
+  // A boat sent to a sector still reachable by road is there on the same
+  // footing as a supply run, so it shares that reason.
   const reason =
-    resource.kind === 'rescue_boat' && assessment?.isolated
-      ? 'the sector is cut off by road and can only be reached by water'
-      : resource.kind === 'medical_team'
-        ? 'casualties are likely given the people detected there'
-        : resource.kind === 'heavy_rescue'
-          ? 'structural damage and debris need clearing before other units can work'
-          : resource.kind === 'drone'
-            ? 'coverage of the sector is thin and more imagery is needed before committing crews'
-            : 'the sector is reachable by road and needs supplies';
+    resource.kind === 'rescue_boat' && !assessment?.isolated
+      ? ASSIGNMENT_REASONS.supply_truck
+      : ASSIGNMENT_REASONS[resource.kind];
 
   return `${KIND_LABELS[resource.kind]} ${resource.id} to ${item.sectorName} (rank ${item.rank}, ${item.urgency}): ${reason}. ${round(distanceKm, 1)} km out, about ${eta} min.`;
 }

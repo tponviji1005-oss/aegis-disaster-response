@@ -15,7 +15,7 @@ import type {
   GeoreferencedDetection,
   Sector,
 } from '../types';
-import { clamp, haversineMetres, mean, round } from '../geo';
+import { clamp, haversineMetres, round } from '../geo';
 
 /** Damage grades mapped onto a continuous severity scale in [0, 1]. */
 export const DAMAGE_SEVERITY: Record<DamageGrade, number> = {
@@ -64,15 +64,16 @@ export function assignSector(
 }
 
 /**
- * Group detections by sector and summarise what the imagery shows.
+ * Group detections by the sector that contains them, in one pass.
  *
- * Sectors with no detections still get an observation, because "nothing was
- * seen here" is itself information the priority agent needs.
+ * Sector assignment costs a haversine per detection per sector, so it is
+ * computed once here and the result shared by every consumer rather than
+ * recomputed wherever a sector filter is needed.
  */
-export function runVisionAgent(
+export function indexDetectionsBySector(
   detections: readonly GeoreferencedDetection[],
   sectors: readonly Sector[],
-): DamageObservation[] {
+): Map<string, GeoreferencedDetection[]> {
   const bySector = new Map<string, GeoreferencedDetection[]>();
   for (const sector of sectors) bySector.set(sector.id, []);
 
@@ -82,32 +83,62 @@ export function runVisionAgent(
     bySector.get(sector.id)?.push(detection);
   }
 
+  return bySector;
+}
+
+/**
+ * Group detections by sector and summarise what the imagery shows.
+ *
+ * Sectors with no detections still get an observation, because "nothing was
+ * seen here" is itself information the priority agent needs.
+ */
+export function runVisionAgent(
+  detections: readonly GeoreferencedDetection[],
+  sectors: readonly Sector[],
+): DamageObservation[] {
+  const bySector = indexDetectionsBySector(detections, sectors);
+
   return sectors.map((sector) => {
     const inSector = bySector.get(sector.id) ?? [];
-    const countOf = (objectClass: GeoreferencedDetection['objectClass']): number =>
-      inSector.filter((d) => d.objectClass === objectClass).length;
 
-    const structures = inSector.filter(
-      (d) => d.objectClass === 'building' || d.objectClass === 'road_blockage',
-    );
-    const severities = structures.map((d) => DAMAGE_SEVERITY[d.damageGrade ?? 'none']);
-    const worstDamageGrade = structures.reduce<DamageGrade>(
-      (worst, d) => worseGrade(worst, d.damageGrade ?? 'none'),
-      'none',
-    );
+    // One pass accumulates every tally, because this runs per sector over
+    // every detection and repeated filters would traverse the list nine times.
+    const counts: Record<GeoreferencedDetection['objectClass'], number> = {
+      person: 0,
+      vehicle: 0,
+      building: 0,
+      boat: 0,
+      road_blockage: 0,
+    };
+    let confidenceSum = 0;
+    let severitySum = 0;
+    let structureCount = 0;
+    let worstDamageGrade: DamageGrade = 'none';
 
-    const peopleDetected = countOf('person');
-    const buildingsDetected = countOf('building');
-    const structuralDamageIndex = round(mean(severities), 3);
-    const meanConfidence = round(mean(inSector.map((d) => d.confidence)), 3);
+    for (const d of inSector) {
+      counts[d.objectClass] += 1;
+      confidenceSum += d.confidence;
+
+      if (d.objectClass === 'building' || d.objectClass === 'road_blockage') {
+        const grade = d.damageGrade ?? 'none';
+        severitySum += DAMAGE_SEVERITY[grade];
+        structureCount += 1;
+        worstDamageGrade = worseGrade(worstDamageGrade, grade);
+      }
+    }
+
+    const peopleDetected = counts.person;
+    const buildingsDetected = counts.building;
+    const structuralDamageIndex = round(structureCount ? severitySum / structureCount : 0, 3);
+    const meanConfidence = round(inSector.length ? confidenceSum / inSector.length : 0, 3);
 
     return {
       sectorId: sector.id,
       peopleDetected,
-      vehiclesDetected: countOf('vehicle'),
+      vehiclesDetected: counts.vehicle,
       buildingsDetected,
-      boatsDetected: countOf('boat'),
-      blockagesDetected: countOf('road_blockage'),
+      boatsDetected: counts.boat,
+      blockagesDetected: counts.road_blockage,
       worstDamageGrade,
       structuralDamageIndex,
       meanConfidence,

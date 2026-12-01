@@ -55,29 +55,27 @@ interface Bounds {
 
 /** Fit all mission geometry into the viewport with a margin. */
 function computeBounds(context: GeospatialContext): Bounds {
-  const lats: number[] = [];
-  const lons: number[] = [];
+  // Track the extremes in one pass. Math.min(...coords) is avoided because the
+  // spread form has an argument-count limit and throws on large inputs.
+  let minLat = Number.POSITIVE_INFINITY;
+  let maxLat = Number.NEGATIVE_INFINITY;
+  let minLon = Number.POSITIVE_INFINITY;
+  let maxLon = Number.NEGATIVE_INFINITY;
 
-  for (const sector of context.sectors) {
-    lats.push(sector.latitude);
-    lons.push(sector.longitude);
-  }
-  for (const facility of context.facilities) {
-    lats.push(facility.latitude);
-    lons.push(facility.longitude);
-  }
+  const include = (lat: number, lon: number): void => {
+    if (lat < minLat) minLat = lat;
+    if (lat > maxLat) maxLat = lat;
+    if (lon < minLon) minLon = lon;
+    if (lon > maxLon) maxLon = lon;
+  };
+
+  for (const sector of context.sectors) include(sector.latitude, sector.longitude);
+  for (const facility of context.facilities) include(facility.latitude, facility.longitude);
   for (const road of context.roads) {
-    for (const [lon, lat] of road.path) {
-      lats.push(lat);
-      lons.push(lon);
-    }
+    for (const [lon, lat] of road.path) include(lat, lon);
   }
 
   // A single-point mission would give a zero-width range; pad it.
-  const minLat = Math.min(...lats);
-  const maxLat = Math.max(...lats);
-  const minLon = Math.min(...lons);
-  const maxLon = Math.max(...lons);
   const latPad = Math.max((maxLat - minLat) * 0.12, 0.002);
   const lonPad = Math.max((maxLon - minLon) * 0.12, 0.002);
 

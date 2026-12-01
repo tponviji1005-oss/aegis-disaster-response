@@ -221,21 +221,44 @@ export function groundContactPixel(bbox: RawDetection['bbox']): { u: number; v: 
  *
  * Telemetry is logged at a lower rate than video, so detections are matched to
  * the nearest fix rather than assuming a one-to-one frame mapping.
+ *
+ * `telemetry` must be sorted by `timestampSec` ascending. That lets the match be
+ * a binary search: scanning every sample for every detection is O(D x T), the
+ * pipeline's only super-linear step. On a tie the earlier sample wins, as it
+ * would in a front-to-back scan.
  */
 export function nearestTelemetry(
   telemetry: readonly UavTelemetry[],
   timestampSec: number,
 ): UavTelemetry | null {
-  let best: UavTelemetry | null = null;
-  let bestDelta = Number.POSITIVE_INFINITY;
-  for (const sample of telemetry) {
-    const delta = Math.abs(sample.timestampSec - timestampSec);
-    if (delta < bestDelta) {
-      bestDelta = delta;
-      best = sample;
+  // Insertion point: the first sample at or after the requested time.
+  let lo = 0;
+  let hi = telemetry.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if ((telemetry[mid]?.timestampSec ?? Number.POSITIVE_INFINITY) < timestampSec) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
     }
   }
-  return best;
+
+  // Step back to the first of any run of samples sharing the earlier timestamp.
+  let beforeIndex = lo - 1;
+  while (
+    beforeIndex > 0 &&
+    telemetry[beforeIndex - 1]?.timestampSec === telemetry[beforeIndex]?.timestampSec
+  ) {
+    beforeIndex -= 1;
+  }
+
+  const before = telemetry[beforeIndex];
+  const after = telemetry[lo];
+  if (!before) return after ?? null;
+  if (!after) return before;
+  return after.timestampSec - timestampSec < timestampSec - before.timestampSec
+    ? after
+    : before;
 }
 
 /**
@@ -249,11 +272,15 @@ export function georeferenceDetections(
   detections: readonly RawDetection[],
   mission: MissionMetadata,
 ): { located: GeoreferencedDetection[]; skipped: Array<{ id: string; reason: string }> } {
+  // Sorted once, on a copy, so every lookup below can binary search it.
+  const sortedTelemetry = [...mission.telemetry].sort(
+    (a, b) => a.timestampSec - b.timestampSec,
+  );
   const located: GeoreferencedDetection[] = [];
   const skipped: Array<{ id: string; reason: string }> = [];
 
   for (const detection of detections) {
-    const telemetry = nearestTelemetry(mission.telemetry, detection.timestampSec);
+    const telemetry = nearestTelemetry(sortedTelemetry, detection.timestampSec);
     if (!telemetry) {
       skipped.push({ id: detection.id, reason: 'No telemetry available for this mission.' });
       continue;
